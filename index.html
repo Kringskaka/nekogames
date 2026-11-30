@@ -1454,7 +1454,9 @@ main{padding-bottom:30px!important}
     if(down){cuEv(t,'pointerdown',{button:btn,b:m,detail:1});cuEv(t,'mousedown',{button:btn,b:m,detail:1});if(btn===2)cuEv(t,'contextmenu',{button:2,b:2})}
     else{cuEv(t,'pointerup',{button:btn,b:0});cuEv(t,'mouseup',{button:btn,b:0})}
   }
+  function mbPlatTap(){try{var w=frame.contentWindow;if(w&&w.nkTap){w.nkTap();return}}catch(e){}mbStart()}
   function mbStart(){
+    try{var w0=frame.contentWindow;if(w0&&w0.nkStart){w0.nkStart();return}}catch(e){}
     mbTapKey('enter');
     try{
       var w=frame.contentWindow,x=w.innerWidth/2,y=w.innerHeight/2,t={w:w,x:x,y:y,el:w.document.elementFromPoint(x,y)||w.document.body};
@@ -1534,7 +1536,7 @@ main{padding-bottom:30px!important}
         if(t&&t.locked){cuEv(t,'pointermove',{mx:dx,my:dy});cuEv(t,'mousemove',{mx:dx,my:dy})}
       }else{
         MB.look=null;
-        if(MB.prof==='plat'){['w','a','s','d'].forEach(function(n){mbKey(n,false)});return}
+        if(MB.prof==='plat'){['w','a','s','d'].forEach(function(n){mbKey(n,false)});if(e.type==='pointerup'&&L.mv<10&&Date.now()-L.t<250)mbPlatTap();return}
         if(e.type==='pointerup'&&L.mv<10&&Date.now()-L.t<220){mbMouse(0,true);setTimeout(function(){mbMouse(0,false)},70)}
       }
     }
